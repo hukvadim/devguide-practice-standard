@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hukvadim/devguide-practice-standard/main/v1/solution.schema.json",
+  "title": "DevGuide — паспорт виконаного рішення v1",
+  "description": "Файл devguide/solution.json у репозиторії учня. Лише факти, доступні AI-агенту. Без секретів, токенів, приватних даних, вартості, токенів моделі чи годин роботи.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "task", "summary", "media"],
+  "properties": {
+    "$schema": { "type": "string", "maxLength": 300 },
+    "schemaVersion": { "const": 1 },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug"],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 120,
+          "description": "Slug завдання з devguide.com.ua/practice/<slug>"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Версія starter, напр. 1.2.0 (тег репозиторію)"
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600,
+      "description": "Що зроблено, 1–3 речення простою мовою"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date",
+      "description": "Дата початку. Не означає тривалість безперервної роботи"
+    },
+    "finishedAt": {
+      "type": "string",
+      "format": "date",
+      "description": "Дата завершення"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "demo": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 300,
+          "description": "Публічна демонстрація, лише якщо вона справді доступна"
+        },
+        "video": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 300,
+          "description": "YouTube, Vimeo або Loom"
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preview"],
+      "properties": {
+        "preview": {
+          "$ref": "#/$defs/image",
+          "description": "Основне прев'ю: реальний скриншот/рендер/кадр результату, 16:9"
+        },
+        "gallery": {
+          "type": "array",
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/image" }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "models": {
+          "$ref": "#/$defs/names",
+          "description": "AI-моделі, напр. Claude Opus 5.5, GPT-5"
+        },
+        "agents": {
+          "$ref": "#/$defs/names",
+          "description": "AI-агенти, напр. Claude Code, Codex, Cursor"
+        },
+        "skills": {
+          "$ref": "#/$defs/refs",
+          "description": "Лише публічні Skills"
+        },
+        "mcp": {
+          "$ref": "#/$defs/refs",
+          "description": "Лише публічні MCP-сервери. Приватні не записувати"
+        }
+      }
+    },
+    "tools": {
+      "$ref": "#/$defs/names",
+      "description": "Звичайні інструменти: Playwright, GitHub Pages, Figma, FFmpeg…"
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Самоперевірка автора/AI. Не є незалежною перевіркою DevGuide",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 60
+          },
+          "title": { "type": "string", "maxLength": 160 },
+          "status": { "enum": ["passed", "failed", "not_run", "manual"] },
+          "evidence": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Шлях у репозиторії (devguide/verification.md#…) або https-посилання"
+          }
+        }
+      }
+    },
+    "highlights": {
+      "$ref": "#/$defs/notes",
+      "description": "Особливості реалізації"
+    },
+    "tips": { "$ref": "#/$defs/notes", "description": "Поради іншим учням" },
+    "limitations": {
+      "$ref": "#/$defs/notes",
+      "description": "Відомі обмеження"
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^devguide/media/[A-Za-z0-9._-]+\\.(webp|png|jpe?g)$",
+          "description": "Шлях у репозиторії"
+        },
+        "alt": { "type": "string", "minLength": 3, "maxLength": 200 }
+      }
+    },
+    "names": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+    },
+    "refs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 3, "maxLength": 400 }
+    }
+  }
+}
