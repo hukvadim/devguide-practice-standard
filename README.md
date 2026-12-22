@@ -14,12 +14,13 @@
 | [`v1/EDITORIAL.md`](v1/EDITORIAL.md)                               | автори завдань (Dot, Claude) | редакційні вимоги до сторінки, starter-матеріали, процес підготовки, оцінка й приймання |
 | [`v1/categories/`](v1/categories/)                                 | обидва                       | вимоги категорій (поки `website.md`)                                                    |
 | [`v1/solution.schema.json`](v1/solution.schema.json)               | агент учня, сервер           | JSON Schema паспорта `devguide/solution.json`                                           |
+| [`v1/criteria.json`](v1/criteria.json)                             | обидва, сервер               | критерії оцінювання за категоріями (копія `apps/api/src/practice/criteria.ts`)          |
 | [`templates/AGENTS.md`](templates/AGENTS.md)                       | автори                       | шаблон короткого AGENTS.md для репозиторію завдання                                     |
 | [`examples/solution.example.json`](examples/solution.example.json) | обидва                       | приклад паспорта (позначений, не справжнє рішення)                                      |
 
 Серверний валідатор паспорта — у монорепо DevGuide: `apps/api/src/practice/passport.ts`; тест
-`passport.spec.ts` звіряє його з `v1/solution.schema.json` цього репозиторію. Вимоги до здачі на
-сайті — `docs/spec/practice-submission.md`, архітектура — `docs/decisions/0009-practice-standard.md`.
+`passport.spec.ts` звіряє його з `v1/solution.schema.json`, а `criteria.spec.ts` — критерії з `v1/criteria.json`.
+Вимоги до здачі на сайті — `docs/spec/practice-submission.md`, архітектура — `docs/decisions/0009-practice-standard.md`.
 
 ## Як працює централізоване оновлення
 

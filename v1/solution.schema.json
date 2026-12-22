@@ -70,7 +70,7 @@
       "properties": {
         "preview": {
           "$ref": "#/$defs/image",
-          "description": "Основне прев'ю: реальний скриншот/рендер/кадр результату, 16:9"
+          "description": "Основне прев'ю: реальний скриншот/рендер/кадр результату; формат за kind, типово 16:9"
         },
         "gallery": {
           "type": "array",
@@ -150,7 +150,11 @@
           "pattern": "^devguide/media/[A-Za-z0-9._-]+\\.(webp|png|jpe?g)$",
           "description": "Шлях у репозиторії"
         },
-        "alt": { "type": "string", "minLength": 3, "maxLength": 200 }
+        "alt": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "kind": {
+          "enum": ["site", "mobile", "long", "video", "image"],
+          "description": "Що на знімку: site — екран сайту 16:9 (типово), mobile — телефон, long — довга сторінка цілком, video — кадр відео, image — готова картинка"
+        }
       }
     },
     "names": {

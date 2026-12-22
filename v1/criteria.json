@@ -1,0 +1,48 @@
+{
+  "website": [
+    { "key": "code", "label": "Код" },
+    { "key": "mobile", "label": "Мобільна" },
+    { "key": "requirements", "label": "Вимоги" },
+    { "key": "description", "label": "Опис" }
+  ],
+  "seo": [
+    { "key": "requirements", "label": "Вимоги" },
+    { "key": "texts", "label": "Тексти" },
+    { "key": "technical", "label": "Технічна частина" },
+    { "key": "description", "label": "Опис" }
+  ],
+  "ai": [
+    { "key": "result", "label": "Результат" },
+    { "key": "prompts", "label": "Промпти" },
+    { "key": "requirements", "label": "Вимоги" },
+    { "key": "description", "label": "Опис" }
+  ],
+  "video": [
+    { "key": "hook", "label": "Хук" },
+    { "key": "subtitles", "label": "Субтитри" },
+    { "key": "sound", "label": "Звук" }
+  ],
+  "social": [
+    { "key": "hook", "label": "Хук" },
+    { "key": "visual", "label": "Візуал" },
+    { "key": "texts", "label": "Тексти" },
+    { "key": "requirements", "label": "Вимоги" }
+  ],
+  "automation": [
+    { "key": "works", "label": "Працює" },
+    { "key": "errors", "label": "Помилки" },
+    { "key": "docs", "label": "Документація" }
+  ],
+  "games": [
+    { "key": "gameplay", "label": "Геймплей" },
+    { "key": "controls", "label": "Керування" },
+    { "key": "visual", "label": "Візуал" },
+    { "key": "description", "label": "Опис" }
+  ],
+  "3d": [
+    { "key": "shape", "label": "Форма" },
+    { "key": "materials", "label": "Матеріали" },
+    { "key": "light", "label": "Світло" },
+    { "key": "description", "label": "Опис" }
+  ]
+}
