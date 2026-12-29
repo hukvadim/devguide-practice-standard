@@ -59,7 +59,8 @@ devguide/
 ├── verification.md    # optional: what was checked and how, with proof
 └── media/
     ├── preview.webp   # required: the main preview of the result
-    └── …              # up to 6 extra images
+    ├── cover.webp     # the portfolio cover, 4:3
+    └── …              # images for the gallery and the blocks
 ```
 
 Schema: https://raw.githubusercontent.com/hukvadim/devguide-practice-standard/main/v1/solution.schema.json
@@ -107,6 +108,37 @@ a public repository: hiding something in the DevGuide interface does not make it
 | `long`           | a whole long page                          | 1200–1600 px wide             |
 | `video`          | a video frame, the video is in `links.video` | 1600×900 or 1080×1920       |
 | `image`          | a finished picture: a banner, poster, render | as is, without cropping     |
+
+### The portfolio page: `presentation`
+
+DevGuide shows the work as a case: the title, your blocks one under another, then “How it was made” and reviews. You put the
+blocks together, the student approves them. There is no editor on the site: to change something, update the file and commit.
+
+1. **The cover** `cover`: a real 4:3 shot, 1600×1200 (1200×900 at least), up to 1 MB. The result fills the whole frame: no
+   empty margins, tiny text or browser frame. If the site has wide margins, use a narrower window (1200×900).
+2. **The blocks** `blocks`: usually 4–8. The first one shows the result itself (`live`, `video` or `image`), then explanation and proof.
+3. Every block must be clear to a person who has not seen the task: what it is, for whom, what got better.
+   A heading is one thought. No internal words of the task, no lists of files, their weight or string lengths.
+4. `accent` is the main color of the work itself.
+5. Do not repeat technical data (checks, tools, models, tips) in blocks: DevGuide shows it at the bottom from the passport.
+6. Do not add blocks for the sake of number. No real material, no block. Use only numbers confirmed in `verification.md`.
+
+| `type`    | Fields                                                 | When                                              |
+| --------- | ------------------------------------------------------ | ------------------------------------------------- |
+| `live`    | none                                                   | a site, an app or a game from `links.demo`        |
+| `text`    | `title`, `text`                                        | a short explanation of the main thing             |
+| `image`   | `src`, `alt`, `kind`                                   | one large image                                   |
+| `gallery` | `items`: up to 8 images                                | screens, renders, angles; `mobile` gets a phone frame |
+| `video`   | `url`: YouTube, Vimeo, Loom                            | motion, sound, gameplay, an automation at work    |
+| `compare` | `before`, `after`: `label` and `code`, or `src` with `alt` | before and after                              |
+| `code`    | `code`                                                 | a short important fragment or prompt              |
+| `link`    | `title`, `url`                                         | a PDF, prototype, model, document                 |
+
+Every block may have `title`, `text` and `size`: two neighboring `half` blocks stand side by side.
+Example: [`examples/solution.example.json`](../examples/solution.example.json).
+
+Before the commit, check the file against the schema, show the student the cover and the order of blocks and wait for
+approval. After the commit the author presses “Update from GitHub” on the page of the work.
 
 ## 4. Publishing a demo
 
