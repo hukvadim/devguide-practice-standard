@@ -156,6 +156,16 @@
             "type": "string",
             "maxLength": 160
           },
+          "question": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Перевірка як просте питання для сторінки роботи: «Сайт не зламався?»"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Коротка відповідь простими словами: що побачили або що ще треба подивитись"
+          },
           "status": {
             "enum": ["passed", "failed", "not_run", "manual"]
           },

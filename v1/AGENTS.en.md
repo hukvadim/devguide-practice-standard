@@ -78,6 +78,9 @@ Fill in only what you really know:
 - `tools`: ordinary tools that were really used (Playwright, GitHub Pages, Figma, FFmpeg, Docker…).
 - `checks`: the checks from the README of the task (with their ids). Status: `passed` means checked and passed;
   `failed` means not passed; `not_run` means it was not done; `manual` means a person has to check it.
+  Give every check a `question` (a simple one, up to 80 characters: “Does the card show in a messenger?”) and an `answer`
+  (one plain sentence, up to 160 characters). Word the question so that `passed` means “Yes”; for `manual`
+  and `not_run` say in the answer what is still to be looked at. These are what the work page shows.
   Add `evidence` when there is proof (a path in `devguide/verification.md` or an https link).
   An AI checking itself is not an independent DevGuide check; do not set `passed` without an actual check.
 - `highlights`, `tips`, `limitations`: short, from the actual process. Do not make anything up.
